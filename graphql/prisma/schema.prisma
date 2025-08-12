@@ -1,0 +1,56 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  clerkId   String   @unique
+  username  String?
+  role      Role     @default(CARE_WORKER)
+  createdAt DateTime @default(now())
+  shifts    Shift[]
+}
+
+enum Role {
+  MANAGER
+  CARE_WORKER
+}
+
+model Location {
+  id        String   @id @default(cuid())
+  name      String
+  lat       Float
+  lng       Float
+  radiusM   Int
+  createdAt DateTime @default(now())
+  shifts    Shift[]
+}
+
+model Shift {
+  id         String   @id @default(cuid())
+  user       User     @relation(fields: [userId], references: [id])
+  userId     String
+  location   Location @relation(fields: [locationId], references: [id])
+  locationId String
+  startedAt  DateTime
+  endedAt    DateTime?
+  startLat   Float?
+  startLng   Float?
+  endLat     Float?
+  endLng     Float?
+  startNote  String?
+  endNote    String?
+  createdAt  DateTime @default(now())
+}

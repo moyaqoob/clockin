@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",                // or ES2017+, minimum ES2015 for #private fields
+    "module": "CommonJS",              // for Node scripts
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "skipLibCheck": true,               // avoid type errors in node_modules
+    "resolveJsonModule": true,
+    "types": ["node"],                  // ensure Node types available
+    "jsx": "react-jsx"                  // so JSX namespace exists
+  },
+  "include": ["**/*.ts", "**/*.tsx"],
+  "exclude": ["node_modules"]
+}
